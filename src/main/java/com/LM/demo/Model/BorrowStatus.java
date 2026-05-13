@@ -1,6 +1,6 @@
 package com.LM.demo.Model;
 
-public enum BorrowedStatus {
+public enum BorrowStatus {
     BORROWED,
     RETURNED,
     OVERDUE

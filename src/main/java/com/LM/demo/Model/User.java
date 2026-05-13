@@ -3,7 +3,6 @@ package com.LM.demo.Model;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -33,7 +32,7 @@ public class User {
     private Role role;
 
     @OneToMany(mappedBy = "user")
-    private List<BorrowedRecord> borrowRecords;
+    private List<BorrowRecord> borrowRecords;
 
     @OneToMany(mappedBy = "user")
     private List<Reservation> reservations;

@@ -6,13 +6,17 @@ import lombok.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "borrowed_records")
+@Table(name = "borrow_records",
+        indexes = {
+                @Index(name = "idx_user_status", columnList = "user_id,status"),
+                @Index(name = "idx_due_date", columnList = "due_date")
+        })
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class BorrowedRecord {
+public class BorrowRecord {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,7 +36,7 @@ public class BorrowedRecord {
     private LocalDate returnDate;
 
     @Enumerated(EnumType.STRING)
-    private BorrowedStatus status;
+    private BorrowStatus status;
 
 
     private double fineAmount;

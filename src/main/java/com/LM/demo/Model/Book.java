@@ -7,7 +7,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "books")
+@Table(name = "books",
+        indexes = {)
+            @Index(name = "idx_book_title", columnList = "title"),
+            @Index(name = "idx_book_isbn", columnList = "isbn")
+        })
 @Getter
 @Setter
 @AllArgsConstructor
@@ -49,7 +53,7 @@ public class Book {
     private Category category;
 
     @OneToMany(mappedBy = "book")
-    private List<BorrowedRecord> borrowRecords;
+    private List<BorrowRecord> borrowRecords;
 
     @OneToMany(mappedBy = "book")
     private List<Reservation> reservations;
